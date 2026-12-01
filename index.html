@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<title>15 minutos para descubrir la vida del Jardín Vertical</title>
+<meta name="description" content="Recorrido autoguiado de 15 minutos por los servicios ambientales del Jardín Vertical, Universidad Nacional de Colombia, sede Palmira.">
+<style>
+:root{
+  --g900:#14532d; --g700:#15803d; --g500:#22c55e; --g300:#86efac; --g100:#dcfce7;
+  --y:#facc15; --y-soft:#fef9c3; --b:#38bdf8; --b-deep:#2563eb; --o:#fb923c; --p:#f472b6;
+  --ink:#0f2a1a; --paper:#f7fdf4; --card:#ffffff;
+  --accent:var(--g500); --accent-soft:var(--g100);
+  --r:26px; --shadow:0 10px 30px rgba(20,83,45,.15);
+  font-family: "Nunito","Segoe UI Rounded","Trebuchet MS",system-ui,-apple-system,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px;overflow-x:hidden;min-height:100vh}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer;border:0}
+.hidden{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:16px 28px;border-radius:999px;font-weight:800;font-size:1.05rem;color:#fff;background:linear-gradient(135deg,var(--g500),var(--g700));box-shadow:0 8px 0 var(--g900),0 14px 24px rgba(20,83,45,.3);transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(6px);box-shadow:0 2px 0 var(--g900)}
+.btn.big{padding:20px 34px;font-size:1.25rem;width:100%}
+.btn.sun{background:linear-gradient(135deg,var(--y),var(--o));color:#4a2800;box-shadow:0 8px 0 #b45309,0 14px 24px rgba(180,83,9,.3)}
+.btn.sun:active{box-shadow:0 2px 0 #b45309}
+.btn.ghost{background:#fff;color:var(--g900);box-shadow:0 5px 0 var(--g300),0 8px 16px rgba(20,83,45,.12);padding:13px 22px}
+.btn.ghost:active{box-shadow:0 1px 0 var(--g300)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.pulse{animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- HERO ---------- */
+#home{position:relative;min-height:100vh;padding:34px 0 50px;background:linear-gradient(180deg,#bae6fd 0%,#d9f99d 55%,#bbf7d0 100%);overflow:hidden}
+.sunglow{position:absolute;top:-60px;right:-60px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,#fde047 0%,#fde04788 45%,transparent 70%);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge-uni{display:inline-block;background:#ffffffcc;border-radius:999px;padding:6px 14px;font-size:.78rem;font-weight:800;color:var(--g900);backdrop-filter:blur(4px)}
+#home h1{font-size:clamp(2rem,9vw,2.9rem);margin:16px 0 12px;color:var(--g900);font-weight:900}
+#home h1 em{font-style:normal;background:linear-gradient(transparent 60%,var(--y) 60%);padding:0 4px}
+#home .sub{font-size:1.1rem;color:#14532dcc;margin-bottom:18px;font-weight:600}
+.hero-art{width:100%;max-width:340px;margin:8px auto 18px;display:block;filter:drop-shadow(0 14px 20px rgba(20,83,45,.25))}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.fact{background:#ffffffd9;border-radius:20px;padding:12px 6px;text-align:center;box-shadow:var(--shadow)}
+.fact b{display:block;font-size:1.35rem;color:var(--g700)}
+.fact span{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#3f6b4f}
+.float{position:absolute;pointer-events:none;animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+.before-box{background:#fff;border-radius:var(--r);padding:16px;margin:0 0 18px;box-shadow:var(--shadow)}
+.before-box p{font-weight:800;margin-bottom:8px;font-size:.95rem}
+
+/* ---------- Escala 1-5 ---------- */
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale button{aspect-ratio:1;border-radius:18px;background:var(--g100);font-weight:900;font-size:1.2rem;color:var(--g900);transition:.15s;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.scale button small{font-size:1rem;margin-top:2px}
+.scale button.on{background:var(--g500);color:#fff;transform:scale(1.08);box-shadow:0 6px 14px rgba(34,197,94,.45)}
+.scale-lab{display:flex;justify-content:space-between;font-size:.72rem;font-weight:700;color:#4b6b57;margin-top:6px}
+
+/* ---------- INTRO ---------- */
+#intro{padding:46px 0 60px;background:var(--paper);position:relative}
+.sec-title{font-size:1.9rem;font-weight:900;color:var(--g900);margin-bottom:14px}
+.intro-card{background:linear-gradient(135deg,#fff,var(--y-soft));border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin-bottom:16px;border:3px solid #fff}
+.intro-card .big{font-size:2.4rem;display:block;margin-bottom:6px}
+.cats{display:grid;gap:10px;margin:18px 0 26px}
+.cat{display:flex;gap:12px;align-items:center;background:#fff;border-radius:20px;padding:12px 16px;box-shadow:0 4px 14px rgba(20,83,45,.1);font-weight:700}
+.cat i{font-style:normal;font-size:1.6rem}
+.cat small{display:block;font-weight:600;color:#4b6b57}
+
+/* ---------- TOUR ---------- */
+#tour{min-height:100vh;background:linear-gradient(180deg,var(--accent-soft),var(--paper) 55%);transition:background .5s;padding-bottom:40px}
+.topbar{position:sticky;top:0;z-index:20;background:#ffffffee;backdrop-filter:blur(8px);padding:12px 0 10px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.dots{display:flex;gap:6px;align-items:center}
+.dot{flex:1;height:12px;border-radius:99px;background:#d1e7d8;position:relative;overflow:hidden;transition:.4s}
+.dot.cur{background:#a7d7b4}
+.dot.cur::after{content:"";position:absolute;inset:0;background:var(--accent);opacity:.55;animation:shimmer 1.6s infinite}
+.dot.done{background:var(--g500)}
+@keyframes shimmer{0%,100%{opacity:.2}50%{opacity:.8}}
+.topinfo{display:flex;justify-content:space-between;font-size:.8rem;font-weight:800;color:var(--g900);margin-top:6px}
+.badges{display:flex;gap:4px}
+.badges span{filter:grayscale(1);opacity:.35;transition:.4s;font-size:1.05rem}
+.badges span.got{filter:none;opacity:1;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.5)}100%{transform:scale(1)}}
+
+.st-card{background:var(--card);border-radius:34px;margin-top:20px;box-shadow:var(--shadow);overflow:hidden;animation:slidein .5s ease}
+@keyframes slidein{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.st-head{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:26px 22px 40px;position:relative;overflow:hidden}
+.st-head .num{font-size:.8rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.st-head h2{font-size:2.1rem;font-weight:900;margin:4px 0 10px}
+.chip{display:inline-block;background:#ffffff38;border:2px solid #ffffff66;border-radius:99px;padding:4px 14px;font-weight:800;font-size:.82rem}
+.st-icon{position:absolute;right:-6px;top:6px;font-size:6.2rem;opacity:.95;animation:floaty 6s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+.st-body{padding:0 18px 22px;margin-top:-22px;position:relative}
+.block{background:#fff;border-radius:24px;padding:16px 18px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.08);border-left:8px solid var(--accent)}
+.block h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-dark);margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.block h3 i{font-style:normal;font-size:1.2rem}
+.block p{font-weight:600}
+.block.act{background:var(--accent-soft)}
+.block.care{background:#fff7ed;border-left-color:var(--o)}
+.block.care h3{color:#c2410c}
+
+.timer{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:24px;padding:14px 16px;margin:16px 0 12px}
+.ring{--p:0;width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),#ffffff26 0);display:grid;place-items:center;flex:none}
+.ring b{width:58px;height:58px;border-radius:50%;background:var(--ink);display:grid;place-items:center;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.timer .tx{flex:1;font-size:.82rem;font-weight:700;opacity:.9}
+.timer .tx strong{display:block;font-size:.95rem}
+.timer button{background:var(--accent);color:#fff;padding:12px 16px;border-radius:99px;font-weight:900}
+.done-btn{width:100%}
+.nav{display:flex;gap:12px;margin-top:18px}
+.nav .btn{flex:1}
+
+/* hojas que caen */
+.leaf{position:fixed;top:-40px;font-size:1.8rem;z-index:50;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.8}}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:99px;font-weight:800;z-index:60;transition:transform .5s cubic-bezier(.2,1.4,.4,1);max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------- EVALUACIÓN ---------- */
+#eval{padding:40px 0 60px;background:linear-gradient(180deg,#e0f2fe,var(--paper))}
+.q{background:#fff;border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.q h3{font-size:1.05rem;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:var(--g100);border-radius:16px;padding:13px 16px;margin-bottom:8px;font-weight:700;color:var(--ink);border:3px solid transparent;transition:.15s}
+.opt.sel{border-color:var(--b-deep);background:#dbeafe}
+.opt.ok{border-color:var(--g500);background:#bbf7d0}
+.opt.bad{border-color:#f87171;background:#fee2e2}
+.fb{font-size:.9rem;font-weight:700;margin-top:6px}
+.proposed{display:inline-block;background:var(--y-soft);border:2px dashed #ca8a04;color:#713f12;border-radius:12px;padding:6px 12px;font-size:.78rem;font-weight:800;margin-bottom:14px}
+textarea{width:100%;min-height:96px;border-radius:18px;border:3px solid var(--g300);padding:12px 14px;font:inherit;resize:vertical;background:#fff}
+textarea:focus{outline:none;border-color:var(--g500)}
+.notice{border-radius:16px;padding:12px 14px;font-size:.88rem;font-weight:700;margin:12px 0}
+.notice.warn{background:#fff7ed;border:2px solid var(--o);color:#7c2d12}
+.notice.ok{background:#dcfce7;border:2px solid var(--g500);color:var(--g900)}
+.notice.err{background:#fee2e2;border:2px solid #f87171;color:#7f1d1d}
+
+/* ---------- CIERRE ---------- */
+#end{padding:50px 0 40px;background:linear-gradient(180deg,#fef9c3,#bbf7d0);text-align:center;position:relative;overflow:hidden}
+#end .trophy{font-size:5rem;animation:pulse 2s infinite}
+#end h2{font-size:2.1rem;font-weight:900;color:var(--g900);margin:8px 0 14px}
+.quote{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--shadow);font-weight:700;margin:16px 0}
+.invite{font-size:1.25rem;font-weight:900;color:var(--g700);margin:18px 0}
+.medals{display:flex;justify-content:center;gap:8px;font-size:2rem;margin:10px 0}
+.score{display:inline-block;background:var(--g900);color:#fff;border-radius:99px;padding:8px 20px;font-weight:900}
+
+/* ---------- REFERENCIAS ---------- */
+footer{background:#0f2a1a;color:#cfe8d6;padding:26px 0 40px;font-size:.82rem}
+footer details summary{cursor:pointer;font-weight:800;color:#fff}
+footer ul{margin:10px 0 0 18px}
+footer li{margin-bottom:6px}
+footer p{opacity:.8;margin-top:12px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ======================= INICIO ======================= -->
+<section id="home">
+  <div class="sunglow"></div>
+  <span class="float" style="top:640px;right:12px;font-size:2rem">🦋</span>
+  <span class="float" style="top:300px;right:10px;font-size:1.8rem;animation-delay:-3s">🍃</span>
+  <span class="float" style="top:520px;left:14px;font-size:1.6rem;animation-delay:-5s">💧</span>
+  <div class="wrap" style="position:relative">
+    <span class="badge-uni">🌱 Universidad Nacional de Colombia · Sede Palmira</span>
+    <h1>15 minutos para descubrir <em>la vida</em> del Jardín Vertical</h1>
+    <p class="sub">Explora, observa y descubre los servicios ambientales que nos brinda la naturaleza.</p>
+
+    <svg class="hero-art" viewBox="0 0 320 300" role="img" aria-label="Ilustración de un jardín vertical con plantas, flores, una mariposa y una gota de agua">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8a29e"/><stop offset="1" stop-color="#78716c"/></linearGradient>
+        <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+        <linearGradient id="leafB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bef264"/><stop offset="1" stop-color="#65a30d"/></linearGradient>
+      </defs>
+      <rect x="30" y="20" width="260" height="250" rx="22" fill="url(#wall)"/>
+      <rect x="44" y="34" width="232" height="222" rx="14" fill="#44403c" opacity=".35"/>
+      <g id="pockets"></g>
+      <rect x="20" y="268" width="280" height="14" rx="7" fill="#57534e"/>
+      <!-- gota -->
+      <path d="M268 40 C268 40 250 66 250 80 a18 18 0 0 0 36 0 C286 66 268 40 268 40Z" fill="#38bdf8" stroke="#fff" stroke-width="4"/>
+      <ellipse cx="262" cy="78" rx="4" ry="7" fill="#fff" opacity=".7" transform="rotate(20 262 78)"/>
+      <!-- mariposa -->
+      <g transform="translate(40 60)"><g style="transform-origin:0 0;animation:floaty 5s ease-in-out infinite">
+        <path d="M0 0 C-22 -22 -34 -4 -18 8 C-30 18 -14 30 0 8Z" fill="#f472b6"/>
+        <path d="M0 0 C22 -22 34 -4 18 8 C30 18 14 30 0 8Z" fill="#fb923c"/>
+        <rect x="-2" y="-6" width="4" height="22" rx="2" fill="#451a03"/>
+      </g></g>
+    </svg>
+
+    <div class="before-box" id="beforeBox">
+      <p>Antes de empezar: ¿cómo te sientes hoy? <span style="font-weight:600">(1 = muy bajo, 5 = muy alto)</span></p>
+      <div class="scale" data-scale="before"></div>
+      <div class="scale-lab"><span>Bienestar bajo</span><span>Bienestar alto</span></div>
+    </div>
+
+    <button class="btn sun big pulse" id="startBtn">🌿 COMENZAR RECORRIDO</button>
+
+    <div class="facts">
+      <div class="fact"><b>⏱ 15</b><span>minutos</span></div>
+      <div class="fact"><b>📍 5</b><span>estaciones</span></div>
+      <div class="fact"><b>🚶</b><span>autoguiado</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PRE-TEST ======================= -->
+<section id="pre" class="hidden" style="padding:40px 0 60px;background:linear-gradient(180deg,#e0f2fe,var(--paper))">
+  <div class="wrap">
+    <h2 class="sec-title">Calentando motores 🧠</h2>
+    <p style="margin-bottom:12px">Tres preguntas antes de empezar. No importa si no sabes la respuesta: no hay nota, sirven para medir cuánto aprendes durante el recorrido. Al final te las volveremos a hacer.</p>
+    <span class="proposed">📝 Preguntas propuestas, basadas en el contenido de las cinco estaciones</span>
+    <div id="preQs"></div>
+    <button class="btn big" id="preGo">Continuar →</button>
+  </div>
+</section>
+
+<!-- ======================= INTRO ======================= -->
+<section id="intro" class="hidden">
+  <div class="wrap">
+    <h2 class="sec-title reveal">¿Qué son los servicios ambientales? 🌎</h2>
+    <div class="intro-card reveal">
+      <span class="big">🎁</span>
+      <p><b>Los servicios ambientales o ecosistémicos son los beneficios que las personas obtenemos de los ecosistemas</b> y se agrupan en servicios de aprovisionamiento, regulación, soporte y culturales (Millennium Ecosystem Assessment, 2005).</p>
+    </div>
+    <p class="reveal">Los sistemas de enverdecimiento vertical, como los jardines y muros verdes, aportan varios de estos servicios a la ciudad (Pérez-Urrestarazu et al., 2015). Hoy el Jardín Vertical es tu aula al aire libre. Recórrelo con calma, obsérvalo con atención y descubre por qué es importante conservarlo. En cada estación tendrás una idea clave, algo para observar y una forma de cuidarlo.</p>
+    <div class="cats reveal">
+      <div class="cat"><i>🌡️</i><div>Servicios de regulación<small>Clima, aire y agua (en este recorrido)</small></div></div>
+      <div class="cat"><i>🦋</i><div>Servicios de soporte<small>Biodiversidad</small></div></div>
+      <div class="cat"><i>🌿</i><div>Servicios culturales<small>Bienestar y aprendizaje</small></div></div>
+    </div>
+    <button class="btn big" id="goTour">Ir a la estación 1 →</button>
+  </div>
+</section>
+
+<!-- ======================= TOUR ======================= -->
+<section id="tour" class="hidden">
+  <div class="topbar">
+    <div class="wrap">
+      <div class="dots" id="dots"></div>
+      <div class="topinfo"><span id="progTxt">Estación 1 de 5</span><span class="badges" id="badges"></span></div>
+    </div>
+  </div>
+  <div class="wrap" id="stationMount"></div>
+</section>
+
+<!-- ======================= EVALUACIÓN ======================= -->
+<section id="eval" class="hidden">
+  <div class="wrap">
+    <h2 class="sec-title">¿Qué aprendiste y cómo puedes ayudar? 🌱</h2>
+    <span class="proposed">📝 Preguntas propuestas, basadas en el contenido de las cinco estaciones</span>
+    <div id="questions"></div>
+
+    <div class="q">
+      <h3>🤝 Elige tu compromiso de cuidado</h3>
+      <div id="commits"></div>
+    </div>
+
+    <div class="q">
+      <h3>😊 Después del recorrido, ¿cómo te sientes ahora?</h3>
+      <div class="scale" data-scale="after"></div>
+      <div class="scale-lab"><span>Bienestar bajo</span><span>Bienestar alto</span></div>
+      <p id="beforeEcho" class="fb"></p>
+    </div>
+
+    <div class="q">
+      <h3>💬 Comentario u observación (opcional)</h3>
+      <textarea id="comment" maxlength="600" placeholder="¿Qué observaste? ¿Qué mejorarías?"></textarea>
+    </div>
+
+    <div id="endpointNotice"></div>
+    <div id="sendMsg"></div>
+    <button class="btn sun big" id="finishBtn">Finalizar recorrido 🎉</button>
+  </div>
+</section>
+
+<!-- ======================= CIERRE ======================= -->
+<section id="end" class="hidden">
+  <span class="float" style="top:60px;left:14px;font-size:2rem">🦋</span>
+  <span class="float" style="top:200px;right:14px;font-size:2rem;animation-delay:-2s">🌼</span>
+  <div class="wrap">
+    <div class="trophy">🏆</div>
+    <h2>¡Felicitaciones, completaste el recorrido!</h2>
+    <div class="medals" id="medals"></div>
+    <div class="score" id="scoreTxt"></div>
+    <div class="quote">El Jardín Vertical no solo es un espacio verde: es un pequeño ecosistema que nos brinda beneficios todos los días. Cuidarlo también es cuidar nuestro entorno.</div>
+    <p class="invite">Tu compromiso hace la diferencia. ¡Gracias por recorrer, observar y cuidar!</p>
+    <div id="myCommit" class="notice ok" style="display:none"></div>
+    <button class="btn ghost" id="restartBtn">↺ Volver a empezar</button>
+  </div>
+</section>
+
+<footer id="refs">
+  <div class="wrap">
+    <details id="refDetails" class="hidden">
+      <summary>Referencias bibliográficas</summary>
+      <ul id="refList"></ul>
+    </details>
+    <p>Recorrido autoguiado · Jardín Vertical, Universidad Nacional de Colombia, sede Palmira.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+const CFG = window.JV_CONFIG || {};
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------- Contenido (fiel a la propuesta) ---------- */
+const STATIONS = [
+ {id:"clima", n:1, title:"Clima", icon:"🌡️", badge:"☀️", cat:"Servicio de regulación",
+  c1:"#fb923c", c2:"#f59e0b", soft:"#ffedd5", dark:"#c2410c",
+  idea:"Las hojas proporcionan sombra y, mediante la transpiración, contribuyen a enfriar el muro y el aire cercano.",
+  act:"Toca un muro de concreto cercano y luego observa el follaje. Compara las sensaciones.",
+  care:"Riega a tiempo y repón las plantas secas para mantener la cobertura vegetal."},
+ {id:"aire", n:2, title:"Aire", icon:"🍃", badge:"🌬️", cat:"Servicio de regulación",
+  c1:"#38bdf8", c2:"#0ea5e9", soft:"#e0f2fe", dark:"#0369a1",
+  idea:"Las hojas retienen polvo y partículas presentes en el aire.",
+  act:"Observa el polvo que puede acumularse sobre las hojas y compáralo con una superficie dura cercana.",
+  care:"No arranques hojas ni ramas y ayuda a mantener la vegetación densa."},
+ {id:"agua", n:3, title:"Agua", icon:"💧", badge:"💧", cat:"Servicio de regulación",
+  c1:"#3b82f6", c2:"#1d4ed8", soft:"#dbeafe", dark:"#1e40af",
+  idea:"El sustrato y las raíces retienen agua y ayudan a frenar la escorrentía. El Laboratorio Jardín Vertical también experimenta con estructuras que captan lluvia y niebla (Agencia de Noticias UNAL, 2022).",
+  act:"Revisa cuidadosamente con la mano si el sustrato está húmedo.",
+  care:"Riega sin desperdiciar agua y avisa si observas fugas o sustrato seco."},
+ {id:"bio", n:4, title:"Biodiversidad", icon:"🦋", badge:"🐝", cat:"Servicio de soporte",
+  c1:"#f472b6", c2:"#db2777", soft:"#fce7f3", dark:"#9d174d",
+  idea:"Las flores y las plantas medicinales atraen polinizadores, que contribuyen al sostenimiento de otras plantas.",
+  act:"Observa durante dos minutos y cuenta los insectos que visitan las flores.",
+  care:"No cortes las flores ni utilices productos químicos."},
+ {id:"bien", n:5, title:"Bienestar y aprendizaje", icon:"🌿", badge:"🌳", cat:"Servicio cultural",
+  c1:"#22c55e", c2:"#15803d", soft:"#dcfce7", dark:"#166534",
+  idea:"El contacto con la naturaleza puede ayudar a recuperar la atención y reducir el estrés (Kaplan, 1995).",
+  act:"Respira durante un minuto mientras observas el follaje y recuerda lo aprendido durante el recorrido.",
+  care:"Elige un compromiso de cuidado: no arrancar plantas, no dejar basura o avisar cuando observes daños."}
+];
+
+// Preguntas PROPUESTAS (los documentos no las especificaban), basadas solo en el contenido de las estaciones.
+const QUESTIONS = [
+ {q:"¿Cómo contribuyen las hojas a enfriar el muro y el aire cercano?",
+  o:["Dando sombra y mediante la transpiración","Guardando el calor del día","Reteniendo el polvo del ambiente"],a:0,
+  why:"Las hojas dan sombra y, por la transpiración, contribuyen a enfriar el muro y el aire cercano."},
+ {q:"¿Qué papel cumplen el sustrato y las raíces con el agua?",
+  o:["Hacen que el agua escurra más rápido","Retienen agua y ayudan a frenar la escorrentía","No tienen relación con el agua"],a:1,
+  why:"El sustrato y las raíces retienen agua y ayudan a frenar la escorrentía."},
+ {q:"¿Por qué son importantes las flores y las plantas medicinales para la biodiversidad?",
+  o:["Atraen polinizadores que contribuyen al sostenimiento de otras plantas","Solo sirven de adorno","Alejan a los insectos del jardín"],a:0,
+  why:"Atraen polinizadores, que contribuyen al sostenimiento de otras plantas."}
+];
+const COMMITS = [
+ "No arrancar plantas",
+ "No dejar basura",
+ "Avisar cuando observe daños"
+];
+
+/* ---------- Estado ---------- */
+const TOTAL = 180; // 3 minutos orientativos
+const S = {
+  cur:0, done:[false,false,false,false,false],
+  before:null, after:null, pre:[null,null,null], answers:[null,null,null], commit:null,
+  timers:STATIONS.map(()=>({left:TOTAL,end:null,run:false})), tick:null,
+  started:new Date().toISOString()
+};
+try{ const sv=JSON.parse(sessionStorage.getItem("jv")||"null"); if(sv&&sv.done){ Object.assign(S,{done:sv.done,before:sv.before,cur:sv.cur||0}); } }catch(e){}
+const save=()=>{try{sessionStorage.setItem("jv",JSON.stringify({done:S.done,before:S.before,cur:S.cur}))}catch(e){}};
+
+/* ---------- Registro anónimo de uso ---------- */
+let SID;
+try{SID=sessionStorage.getItem("jv_sid");if(!SID){SID=Math.random().toString(36).slice(2,10)+Date.now().toString(36);sessionStorage.setItem("jv_sid",SID);}}catch(e){SID=Math.random().toString(36).slice(2,10);}
+function track(evento,detalle){
+  if(!CFG.ENDPOINT)return;
+  try{
+    fetch(CFG.ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({tipo:"evento",fecha:new Date().toISOString(),sid:SID,evento:evento,detalle:detalle||""})}).catch(()=>{});
+  }catch(e){}
+}
+
+/* ---------- Utilidades ---------- */
+function show(id){
+  ["home","pre","intro","tour","eval","end"].forEach(x=>$("#"+x).classList.toggle("hidden",x!==id));
+  window.scrollTo({top:0,behavior:"auto"});
+  observe();
+}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2600)}
+function leaves(){
+  const set=["🍃","🌿","🍀","🌱","🍂"];
+  for(let i=0;i<22;i++){
+    const l=document.createElement("span");l.className="leaf";l.textContent=set[i%set.length];
+    l.style.left=Math.random()*100+"vw";l.style.animationDelay=Math.random()*.7+"s";l.style.fontSize=(1.2+Math.random()*1.4)+"rem";
+    document.body.appendChild(l);setTimeout(()=>l.remove(),3500);
+  }
+}
+const fmt=s=>String(Math.floor(s/60)).padStart(1,"0")+":"+String(s%60).padStart(2,"0");
+function observe(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+  $$(".reveal:not(.in)").forEach(el=>io.observe(el));
+}
+
+/* ---------- Ilustración: bolsillos de plantas ---------- */
+(function(){
+  const g=$("#pockets");let h="";
+  const cols=["#4ade80","#22c55e","#bef264","#86efac"],fl=["#f472b6","#facc15","#fb923c","#fff"];
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){
+    const x=56+c*54,y=48+r*54,k=(r*4+c);
+    h+=`<rect x="${x}" y="${y+22}" width="44" height="24" rx="8" fill="#7c4a21"/>`;
+    h+=`<path d="M${x+22} ${y+26} C${x+2} ${y+20} ${x-2} ${y} ${x+10} ${y-4} C${x+18} ${y+2} ${x+22} ${y+12} ${x+22} ${y+26}Z" fill="${cols[k%4]}"/>`;
+    h+=`<path d="M${x+22} ${y+26} C${x+42} ${y+20} ${x+46} ${y} ${x+34} ${y-4} C${x+26} ${y+2} ${x+22} ${y+12} ${x+22} ${y+26}Z" fill="${cols[(k+1)%4]}"/>`;
+    if(k%3===0)h+=`<circle cx="${x+22}" cy="${y+8}" r="6" fill="${fl[k%4]}" stroke="#fff" stroke-width="2"/>`;
+  }
+  g.innerHTML=h;
+})();
+
+/* ---------- Escalas 1–5 ---------- */
+const FACES=["😞","😕","😐","🙂","😄"];
+$$(".scale").forEach(sc=>{
+  const key=sc.dataset.scale;
+  for(let i=1;i<=5;i++){
+    const b=document.createElement("button");b.type="button";b.innerHTML=`${i}<small>${FACES[i-1]}</small>`;
+    b.setAttribute("aria-label","Nivel "+i);
+    b.onclick=()=>{S[key]=i;[...sc.children].forEach((x,j)=>x.classList.toggle("on",j===i-1));if(key==="before")save();};
+    sc.appendChild(b);
+  }
+});
+if(S.before){const sc=$('[data-scale="before"]');sc.children[S.before-1]?.classList.add("on");}
+
+/* ---------- Navegación general ---------- */
+$("#startBtn").onclick=()=>{
+  if(!S.before){toast("Cuéntanos primero cómo te sientes (1 a 5) 🙂");$("#beforeBox").scrollIntoView({behavior:"smooth",block:"center"});return;}
+  show("pre");renderQs($("#preQs"),S.pre,false);
+};
+$("#preGo").onclick=()=>{
+  if(S.pre.includes(null)){toast("Responde las tres preguntas (aunque no estés seguro) 📝");return;}
+  show("intro");
+};
+$("#goTour").onclick=()=>{track("inicio");S.cur=Math.min(S.cur,4);show("tour");renderStation();};
+$("#restartBtn").onclick=()=>{try{sessionStorage.removeItem("jv")}catch(e){}location.reload()};
+
+/* ---------- Estaciones ---------- */
+function renderTop(){
+  $("#dots").innerHTML=STATIONS.map((s,i)=>`<div class="dot ${S.done[i]?"done":""} ${i===S.cur?"cur":""}"></div>`).join("");
+  const n=S.done.filter(Boolean).length;
+  $("#progTxt").textContent=`Estación ${S.cur+1} de 5 · ${n} completada${n===1?"":"s"}`;
+  $("#badges").innerHTML=STATIONS.map((s,i)=>`<span class="${S.done[i]?"got":""}" title="${s.title}">${s.badge}</span>`).join("");
+}
+function renderStation(){
+  clearInterval(S.tick);
+  const s=STATIONS[S.cur],t=S.timers[S.cur];
+  const r=$("#tour").style;
+  r.setProperty("--accent",s.c1);r.setProperty("--accent2",s.c2);r.setProperty("--accent-soft",s.soft);r.setProperty("--accent-dark",s.dark);
+  renderTop();
+  const last=S.cur===4;
+  $("#stationMount").innerHTML=`
+  <article class="st-card" style="--accent:${s.c1};--accent2:${s.c2};--accent-soft:${s.soft};--accent-dark:${s.dark}">
+    <div class="st-head">
+      <div class="num">Estación ${s.n}</div>
+      <h2>${s.title}</h2>
+      <span class="chip">${s.cat}</span>
+      <div class="st-icon">${s.icon}</div>
+    </div>
+    <div class="st-body">
+      <div class="block"><h3><i>💡</i>Idea clave</h3><p>${s.idea}</p></div>
+      <div class="block act"><h3><i>👀</i>Actividad de observación</h3><p>${s.act}</p></div>
+      <div class="block care"><h3><i>🧡</i>¿Cómo cuidarlo?</h3><p>${s.care}</p></div>
+
+      <div class="timer">
+        <div class="ring" id="ring"><b id="tmTxt">3:00</b></div>
+        <div class="tx"><strong>Tiempo sugerido: 3 min</strong>Es orientativo, tómate el tiempo que necesites.</div>
+        <button id="tmBtn" type="button">▶ Iniciar</button>
+      </div>
+
+      <button class="btn big done-btn" id="doneBtn" type="button" ${S.done[S.cur]?"disabled":""}>${S.done[S.cur]?"✅ Estación completada":"✔ Completé esta estación"}</button>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn" type="button">← Atrás</button>
+        <button class="btn ${last?"sun":""}" id="nextBtn" type="button">${last?"Evaluación →":"Siguiente →"}</button>
+      </div>
+    </div>
+  </article>`;
+  paintTimer();
+  $("#tmBtn").onclick=toggleTimer;
+  $("#doneBtn").onclick=completeStation;
+  $("#prevBtn").onclick=()=>{ if(S.cur===0){show("intro");}else{S.cur--;save();renderStation();window.scrollTo({top:0,behavior:"smooth"});} };
+  $("#nextBtn").onclick=()=>{
+    if(!S.done[S.cur]){toast("Marca la estación como completada para avanzar 🌱");return;}
+    if(last){stopAll();show("eval");buildEval();}else{S.cur++;save();renderStation();window.scrollTo({top:0,behavior:"smooth"});}
+  };
+  if(t.run)startTick();
+}
+function paintTimer(){
+  const t=S.timers[S.cur];if(!$("#ring"))return;
+  if(t.run)t.left=Math.max(0,Math.round((t.end-Date.now())/1000));
+  $("#tmTxt").textContent=fmt(t.left);
+  $("#ring").style.setProperty("--p",((TOTAL-t.left)/TOTAL)*100);
+  const b=$("#tmBtn");
+  b.textContent=t.left===0?"✓ Listo":t.run?"⏸ Pausar":(t.left<TOTAL?"▶ Seguir":"▶ Iniciar");
+  if(t.run&&t.left===0){t.run=false;clearInterval(S.tick);toast("⏰ ¡Pasaron los 3 minutos! Puedes continuar cuando estés listo");if(navigator.vibrate)navigator.vibrate(200);}
+}
+function startTick(){clearInterval(S.tick);S.tick=setInterval(paintTimer,500)}
+function toggleTimer(){
+  const t=S.timers[S.cur];
+  if(t.left===0)return;
+  if(t.run){t.left=Math.max(0,Math.round((t.end-Date.now())/1000));t.run=false;clearInterval(S.tick);}
+  else{t.end=Date.now()+t.left*1000;t.run=true;startTick();}
+  paintTimer();
+}
+function stopAll(){clearInterval(S.tick);S.timers.forEach(t=>{if(t.run){t.left=Math.max(0,Math.round((t.end-Date.now())/1000));t.run=false}})}
+function completeStation(){
+  if(S.done[S.cur])return;
+  S.done[S.cur]=true;save();leaves();track("estacion_"+STATIONS[S.cur].n,STATIONS[S.cur].title);
+  toast(`${STATIONS[S.cur].badge} ¡Insignia desbloqueada: ${STATIONS[S.cur].title}!`);
+  renderTop();
+  const b=$("#doneBtn");b.disabled=true;b.textContent="✅ Estación completada";
+}
+
+/* ---------- Evaluación ---------- */
+function renderQs(mount,arr,fb){
+  mount.innerHTML=QUESTIONS.map((q,qi)=>`
+    <div class="q"><h3>${qi+1}. ${q.q}</h3>
+      ${q.o.map((o,oi)=>`<button type="button" class="opt" data-q="${qi}" data-o="${oi}">${o}</button>`).join("")}
+      <div class="fb"></div></div>`).join("");
+  mount.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const qi=+b.dataset.q,oi=+b.dataset.o,q=QUESTIONS[qi];
+    const sib=[...mount.querySelectorAll(`.opt[data-q="${qi}"]`)];
+    if(fb){
+      if(arr[qi]!==null)return;
+      arr[qi]=oi;
+      sib.forEach((x,j)=>{x.classList.toggle("ok",j===q.a);x.classList.toggle("bad",j===oi&&oi!==q.a);});
+      b.closest(".q").querySelector(".fb").textContent=(oi===q.a?"✅ ¡Correcto! ":"❌ Casi. ")+q.why;
+    }else{
+      arr[qi]=oi;sib.forEach(x=>x.classList.toggle("sel",x===b));
+    }
+  });
+}
+function buildEval(){
+  renderQs($("#questions"),S.answers,true);
+  $("#commits").innerHTML=COMMITS.map((c,i)=>`<button type="button" class="opt" data-c="${i}">🌱 ${c}</button>`).join("");
+  $$(".opt[data-c]").forEach(b=>b.onclick=()=>{S.commit=COMMITS[+b.dataset.c];$$(".opt[data-c]").forEach(x=>x.classList.toggle("sel",x===b));});
+  $("#beforeEcho").textContent=S.before?`Al empezar marcaste: ${S.before} ${FACES[S.before-1]}`:"";
+  const n=$("#endpointNotice");
+  n.innerHTML=CFG.ENDPOINT
+    ? `<div class="notice ok">🔒 Para medir el uso del recorrido se registra, de forma anónima, que abriste la página y tu avance por las estaciones; al finalizar se envían tus respuestas. No se piden nombre ni correo.</div>`
+    : `<div class="notice warn">ℹ️ Esta versión no tiene conectado un almacenamiento: tus respuestas <b>no se guardarán</b>. Puedes finalizar igualmente para ver tu resultado.</div>`;
+  window.scrollTo({top:0});
+}
+$("#finishBtn").onclick=async()=>{
+  const msg=$("#sendMsg");msg.innerHTML="";
+  if(S.answers.includes(null)){toast("Responde las tres preguntas 📝");return;}
+  if(!S.commit){toast("Elige tu compromiso de cuidado 🤝");return;}
+  if(!S.after){toast("Califica cómo te sientes ahora (1 a 5) 😊");return;}
+  const score=S.answers.filter((a,i)=>a===QUESTIONS[i].a).length;
+  const preScore=S.pre.filter((a,i)=>a===QUESTIONS[i].a).length;
+  const payload={
+    tipo:"respuesta", sid:SID,
+    fecha:new Date().toISOString(), inicio:S.started,
+    estaciones_completadas:S.done.filter(Boolean).length,
+    bienestar_antes:S.before, bienestar_despues:S.after,
+    pre_p1:QUESTIONS[0].o[S.pre[0]], pre_p2:QUESTIONS[1].o[S.pre[1]], pre_p3:QUESTIONS[2].o[S.pre[2]], pre_aciertos:preScore,
+    p1:QUESTIONS[0].o[S.answers[0]], p2:QUESTIONS[1].o[S.answers[1]], p3:QUESTIONS[2].o[S.answers[2]],
+    aciertos:score, compromiso:S.commit, comentario:$("#comment").value.trim()
+  };
+  const btn=$("#finishBtn");
+  if(CFG.ENDPOINT){
+    btn.disabled=true;btn.textContent="Enviando…";
+    try{
+      // text/plain evita la comprobación previa (CORS) con Google Apps Script.
+      await fetch(CFG.ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+    }catch(err){
+      msg.innerHTML=`<div class="notice err">No se pudo enviar (¿sin conexión?). Revisa tu internet e inténtalo de nuevo.</div>`;
+      btn.disabled=false;btn.textContent="Finalizar recorrido 🎉";return;
+    }
+  }
+  btn.disabled=false;btn.textContent="Finalizar recorrido 🎉";
+  finish(score,preScore);
+};
+function finish(score,preScore){
+  $("#medals").innerHTML=STATIONS.map(s=>`<span>${s.badge}</span>`).join("");
+  $("#scoreTxt").textContent=`Antes: ${preScore}/3 → Después: ${score}/3 respuestas correctas`;
+  const c=$("#myCommit");c.style.display="block";c.textContent="🤝 Mi compromiso: "+S.commit;
+  show("end");leaves();setTimeout(leaves,900);
+  try{sessionStorage.removeItem("jv")}catch(e){}
+}
+
+/* ---------- Referencias ---------- */
+if(Array.isArray(CFG.REFERENCIAS)&&CFG.REFERENCIAS.length){
+  $("#refList").innerHTML=CFG.REFERENCIAS.map(r=>`<li></li>`).join("");
+  $$("#refList li").forEach((li,i)=>li.textContent=CFG.REFERENCIAS[i]);
+  $("#refDetails").classList.remove("hidden");
+}
+
+observe();
+track("abrio");
+})();
+</script>
+</body>
+</html>
